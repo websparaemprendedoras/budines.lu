@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budines Lu | Tu pausa más rica del día</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fondo:#fcf9f5;--tinta:#38302e;--gris:#7b6d69;--rosa:#c98b86;--rosaS:#f5e2e1;--arena:#eee6da;--verde:#e6ece8;--linea:#efe4de}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html:has(dialog[open]){overflow:hidden}
+body{font:400 1rem/1.6 'Plus Jakarta Sans',sans-serif;background:var(--fondo);color:var(--tinta)}
+h1,h2,h3,.marca{font-family:'Cormorant Garamond',serif;line-height:1.15}
+h2{font-size:2.6rem;text-align:center}
+section{max-width:1064px;margin:auto;padding:56px 20px;scroll-margin-top:70px}
+#progreso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--rosa);z-index:9}
+nav{position:sticky;top:0;z-index:5;background:#fcf9f5ee;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px max(20px,calc(50% - 615px))}
+.marca{font-size:1.9rem;font-weight:700}
+.marca i{color:var(--rosa)}
+nav div{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:var(--tinta);text-decoration:none}
+button,.btn{font:700 .92rem 'Plus Jakarta Sans',sans-serif;border:1px solid var(--linea);border-radius:99px;background:#fff;color:var(--tinta);padding:9px 20px;cursor:pointer;text-decoration:none;transition:.25s}
+button:hover:enabled,.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px #c98b8640}
+button:disabled{opacity:.45;cursor:not-allowed}
+.rosa{background:var(--rosaS)}
+.oscuro{background:var(--tinta);color:#fff}
+.principal{background:var(--rosa);color:#fff;padding:14px 32px}
+.hero{text-align:center;padding:80px 20px;background:radial-gradient(circle at 80% 10%,#f5e2e1,transparent 50%),radial-gradient(circle at 5% 100%,#e2ebe5,transparent 50%);animation:sube .9s both}
+.hero small{background:var(--arena);border-radius:99px;padding:8px 18px;font-weight:600}
+.hero h1{font-size:clamp(3.4rem,10vw,5.2rem);margin-top:20px}
+.hero em{display:block;font:italic 600 2rem 'Cormorant Garamond',serif;color:#ad6f6a}
+.hero p{max-width:580px;margin:18px auto 30px;color:var(--gris)}
+.centro{text-align:center;color:var(--gris)}
+.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;animation:sube .6s both;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 34px #c98b8633}
+.foto{height:170px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.foto b{font-size:3.2rem;line-height:1.2;animation:flota 4s ease-in-out infinite}
+.foto span,.foto small{background:#fffd;border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:700}
+.foto span{position:absolute;top:12px;left:12px}
+.info{padding:22px;flex:1;display:flex;flex-direction:column}
+.info h3{font-size:1.6rem}
+.info p{color:var(--gris);font-size:.92rem;flex:1;padding:6px 0 16px;border-bottom:1px dashed var(--linea)}
+.pie{display:flex;justify-content:space-between;align-items:center;padding-top:16px;font-weight:700}
+.datos{background:var(--verde);border-radius:28px;padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+.datos div{background:#fffc;border-radius:20px;padding:28px}
+.datos h3{font-size:1.6rem}
+footer{text-align:center;border-top:1px solid var(--linea);padding:40px 20px;color:var(--gris)}
+dialog{margin:auto;width:min(620px,94vw);max-height:90dvh;border:0;border-radius:26px;background:var(--fondo);color:var(--tinta);padding:0}
+dialog[open]{animation:sube .4s both}
+dialog::backdrop{background:#38302e99;backdrop-filter:blur(4px)}
+form{padding:24px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cab h2{text-align:left;font-size:2rem}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.cant{display:flex;align-items:center;gap:10px}
+.cant button{width:34px;height:34px;padding:0}
+.grupo{font:700 1.4rem 'Cormorant Garamond',serif;margin-top:18px}
+label{display:block;font-weight:600;font-size:.9rem;margin-top:14px}
+input,select,textarea{width:100%;font:1rem 'Plus Jakarta Sans',sans-serif;border:1px solid #dccbc3;border-radius:14px;padding:11px 14px;background:#fff;color:var(--tinta)}
+pre{white-space:pre-wrap;font:.9rem/1.6 'Plus Jakarta Sans',sans-serif;background:var(--arena);border-radius:16px;padding:16px;margin:18px 0}
+#aviso{color:#a34f49;font-weight:700;margin-bottom:10px}
+.ancho{width:100%}
+[hidden]{display:none!important}
+@keyframes sube{from{opacity:0;transform:translateY(30px)}}
+@keyframes flota{50%{transform:translateY(-10px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="progreso"></div>
+<nav><span class="marca">Budines <i>Lu</i></span><div>
+  <a href="#sabores">Sabores</a><a href="#promos">Promos</a><a href="#entregas">Entregas y Pagos</a>
+  <button data-abrir="may">Mayorista</button>
+  <button class="rosa" data-abrir="min">Mi Pedido <span id="cuenta">0</span></button>
+</div></nav>
+
+<header class="hero">
+  <small>PASTELERÍA ARTESANAL</small>
+  <h1>Budines Lu</h1>
+  <em>“Tu pausa más rica del día”</em>
+  <p>Budines caseros elaborados con dedicación, textura súper húmeda y los mejores ingredientes. Elegí tus sabores favoritos y armá tu pedido directo por WhatsApp.</p>
+  <a class="btn principal" href="#sabores">Ver sabores y pedir</a>
+</header>
+
+<section id="sabores">
+  <h2>Nuestros Budines</h2>
+  <p class="centro">Presentación individual artesanal de <b>250 g</b></p>
+  <div class="filtros">
+    <button class="oscuro" data-f="todos">Todos</button><button data-f="c">Clásicos</button><button data-f="e">Especiales</button><button data-f="p">Próximamente</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="promos">
+  <h2>Promociones</h2>
+  <p class="centro">Elegí tu promo y combiná los sabores que quieras</p>
+  <div class="grid" id="gridPromos" style="margin-top:32px"></div>
+</section>
+
+<section id="entregas"><div class="datos">
+  <div><h3>📍 Ubicación y Entregas</h3><p>Estamos en <b>Virrey del Pino, Km 41.700</b>. Envíos a domicilio, puntos de entrega a coordinar o retiro por domicilio.</p></div>
+  <div><h3>💳 Medios de Pago</h3><p>Transferencia, Mercado Pago o efectivo, al confirmar tu pedido.</p></div>
+</div></section>
+
+<footer><h3>Budines Lu</h3>Tu pausa más rica del día<br>Pedidos al <a href="https://wa.me/5491139297494">+54 9 11 3929-7494</a></footer>
+
+<dialog id="modal" aria-labelledby="titulo"><form id="form">
+  <div class="cab"><h2 id="titulo"></h2><button type="button" id="cerrar" aria-label="Cerrar">✕</button></div>
+  <p id="bajada"></p>
+  <div id="items"></div>
+  <label>Nombre y apellido<input id="nombre" required autocomplete="name"></label>
+  <label id="campoNegocio">Emprendimiento o negocio (opcional)<input id="negocio"></label>
+  <label>Número de WhatsApp<input id="tel" type="tel" required pattern="[0-9 +()\-]{8,}" autocomplete="tel"></label>
+  <label>Localidad<input id="localidad" required></label>
+  <label>Entrega<select id="entrega" required><option value="">Elegí una opción</option><option>Retiro por domicilio</option><option>Envío a domicilio</option><option>Punto de entrega a coordinar</option></select></label>
+  <label>Fecha estimada<input id="fecha" type="date" required></label>
+  <label>Comentarios adicionales<textarea id="notas" rows="3"></textarea></label>
+  <pre id="resumen" aria-live="polite"></pre>
+  <p id="aviso" role="status"></p>
+  <button class="principal ancho" id="enviar">Enviar pedido por WhatsApp</button>
+</form></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const plata=n=>'$'+n.toLocaleString('es-AR');
+// [nombre, tipo, emoji, color, descripción, estado] estado 1 = próximamente; 2 = próximamente solo por menor
+const S=[
+['Vainilla','c','🍦','#f6e8cf','Clásico y esponjoso, con aroma natural a vainilla y miga tierna.'],
+['Vainilla y Dulce de Leche','c','🍮','#ecd0bd','Base suave de vainilla con corazón generoso de dulce de leche repostero.'],
+['Limón','c','🍋','#f2efc6','Fresco y cítrico, con ralladura natural y glaseado suave de limón.'],
+['Naranja','c','🍊','#f7d6b8','Húmedo y perfumado con jugo y ralladura de naranjas frescas.'],
+['Marmolado','c','🌀','#e3d3cb','El equilibrio perfecto entre masa de vainilla y cacao intenso.'],
+['Vainilla y Chips','c','🍪','#ecd9ca','Masa tierna de vainilla repleta de chips de chocolate.'],
+['Chocolate y Chips','c','🍫','#dfc7bc','Masa de cacao intenso con chips de chocolate.'],
+['Banana y Chips','c','🍌','#f4e7b8','Banana madura y chips de chocolate en cada porción.'],
+['Chocolate y Dulce de Leche','c','🤎','#e0c3b0','Budín de chocolate con dulce de leche repostero.'],
+['Banana y Dulce de Leche','c','🐒','#eeddb5','Húmedo budín de banana con dulce de leche.'],
+['Oreo','e','🖤','#dbdfe6','Budín húmedo con trozos de galletitas Oreo y cobertura cremosa.'],
+['Chocolinas','e','🍫','#e2cabf','Cacao, galletitas Chocolinas y dulce de leche.'],
+['Nutella','e','🌰','#ecd2ce','Muy pronto: vetas cremosas de avellanas y cacao.',1],
+['Bon o Bon','e','🍬','#f0d8c4','Muy pronto: el sabor del clásico bombón.',2]];
+const P=[[1,0,4500],[0,1,5500],[2,0,8500],[3,0,12500],[0,2,10500],[0,3,15500],[1,2,14500],[2,1,13500]];
+const q={min:{},may:{}};
+let modo='min',filtro='todos',promo='';
+const pronto=(s,m)=>s[5]===1||(s[5]===2&&m==='min');
+
+function mejor(c,e){
+  const d=[];
+  for(let i=0;i<=c;i++){d[i]=[];
+    for(let j=0;j<=e;j++)d[i][j]=i+j?Math.min(...P.filter(p=>p[0]<=i&&p[1]<=j).map(p=>d[i-p[0]][j-p[1]]+p[2])):0;}
+  return d[c][e];
+}
+function tarjetas(){
+  $('grid').innerHTML=S.map((s,i)=>{
+    const p=pronto(s,'min');
+    if(filtro==='p'?!p:filtro!=='todos'&&(p||s[1]!==filtro))return'';
+    return `<article class="card"><div class="foto" style="background:${s[3]}"><span>${p?'PRÓXIMAMENTE':s[1]==='c'?'CLÁSICO':'ESPECIAL'}</span><b>${s[2]}</b><small>Budín · 250 g</small></div><div class="info"><h3>${s[0]}</h3><p>${s[4]}</p><div class="pie">${p?'Próximamente<button disabled>Pronto</button>':`${s[1]==='c'?'$4.500':'$5.500'}<button class="rosa" data-i="${i}" data-d="1" data-m="min">+ Agregar</button>`}</div></div></article>`;
+  }).join('');
+}
+function calcular(){
+  let c=0,e=0;const lineas=[],may=modo==='may';
+  S.forEach((s,i)=>{const n=q[modo][i];if(!n)return;s[1]==='c'?c+=n:e+=n;lineas.push(`• ${n} x ${s[0]} (${s[1]==='c'?'clásico':'especial'})`);});
+  const sc=c*(may?3500:4500),se=e*(may?4500:5500),total=may?sc+se:mejor(c,e),u=c+e;
+  const txt=u?[`Pedido ${may?'MAYORISTA':'minorista'} - Budines Lu`,'',...lineas,'',`Unidades: ${u}`,`Subtotal clásicos (${c}): ${plata(sc)}`,`Subtotal especiales (${e}): ${plata(se)}`,...(sc+se>total?[`Descuento por promo: -${plata(sc+se-total)}`]:[]),`TOTAL: ${plata(total)}`].join('\n'):'Todavía no agregaste budines.';
+  return {u,txt,min:may?8:1};
+}
+function pedido(){
+  const may=modo==='may';
+  $('titulo').textContent=may?'Pedido mayorista':'Mi pedido';
+  $('bajada').textContent=may?'Mínimo 8 budines, combinando sabores. Clásicos $3.500 y especiales $4.500 por unidad.':(promo?`Promo ${promo}: elegí tus sabores. `:'Las promos se aplican solas. ')+'El envío se coordina aparte.';
+  $('campoNegocio').hidden=!may;
+  let grupo='';
+  $('items').innerHTML=S.map((s,i)=>{
+    const n=q[modo][i]||0;
+    if(pronto(s,modo)||(!may&&!n&&!promo))return'';
+    const h=grupo!==s[1]?`<div class="grupo">${(grupo=s[1])==='c'?'Clásicos':'Especiales'}</div>`:'';
+    const b=(d,t)=>`<button type="button" data-i="${i}" data-d="${d}" data-m="${modo}" aria-label="${d>0?'Sumar':'Quitar'} ${s[0]}">${t}</button>`;
+    return `${h}<div class="fila"><span>${s[2]} ${s[0]}</span><span class="cant">${b(-1,'−')}<b>${n}</b>${b(1,'+')}</span></div>`;
+  }).join('');
+  const r=calcular();
+  $('resumen').textContent=r.txt;
+  $('enviar').disabled=r.u<r.min;
+  $('aviso').textContent=r.u>=r.min?'':may?`Te faltan ${8-r.u} budines para el mínimo mayorista.`:'Agregá budines desde la lista de sabores.';
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');
+  if(!b){if(ev.target===$('modal'))$('modal').close();return;}
+  const {abrir,f,i,d,m}=b.dataset;
+  if(abrir){modo=abrir;promo=b.dataset.promo||'';pedido();$('modal').showModal();$('modal').scrollTop=0;}
+  if(b.id==='cerrar')$('modal').close();
+  if(f){filtro=f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('oscuro',x===b));tarjetas();}
+  if(d){
+    q[m][i]=Math.max(0,(q[m][i]||0)+Number(d));
+    $('cuenta').textContent=Object.values(q.min).reduce((a,n)=>a+n,0);
+    if($('modal').open){pedido();$('items').querySelector(`[data-i="${i}"][data-d="${d}"]`)?.focus({preventScroll:true});}
+    else{b.textContent='✓ Agregado';setTimeout(()=>b.textContent='+ Agregar',900);}
+  }
+});
+$('form').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const r=calcular(),v=id=>$(id).value.trim();
+  if(r.u<r.min)return;
+  for(const id of ['nombre','localidad'])if(!v(id)){$(id).value='';$('form').reportValidity();return;}
+  const msg=[r.txt,'',`Nombre: ${v('nombre')}`,...(modo==='may'&&v('negocio')?[`Negocio: ${v('negocio')}`]:[]),`WhatsApp: ${v('tel')}`,`Localidad: ${v('localidad')}`,`Entrega: ${v('entrega')}`,`Fecha estimada: ${v('fecha').split('-').reverse().join('/')}`,...(v('notas')?[`Comentarios: ${v('notas')}`]:[])].join('\n');
+  location.href='https://wa.me/5491139297494?text='+encodeURIComponent(msg);
+});
+addEventListener('scroll',()=>$('progreso').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
+const hoy=new Date();
+$('fecha').min=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+tarjetas();
+// [título, emojis, color, descripción, precio, precio sin promo]
+$('gridPromos').innerHTML=[
+['2 Clásicos','🍋🍊','#f6e8cf','Dos budines clásicos a elección.',8500,9000],
+['3 Clásicos','🍦🍌🍫','#f2efc6','Tres budines clásicos a elección.',12500,13500],
+['2 Especiales','🖤🍫','#dbdfe6','Dos budines especiales a elección.',10500,11000],
+['3 Especiales','🖤🍫🖤','#e2cabf','Tres budines especiales a elección.',15500,16500],
+['1 Clásico + 2 Especiales','🍦🖤🍫','#ecd2ce','Un clásico y dos especiales a elección.',14500,15500],
+['2 Clásicos + 1 Especial','🍋🍌🖤','#f7d6b8','Dos clásicos y un especial a elección.',13500,14500]
+].map(([t,e,c,d,p,antes])=>`<article class="card"><div class="foto" style="background:${c}"><span>PROMO</span><b>${e}</b><small>Ahorrás ${plata(antes-p)}</small></div><div class="info"><h3>${t}</h3><p>${d}</p><div class="pie"><span>${plata(p)}</span><button class="rosa" data-abrir="min" data-promo="${t}">Elegir sabores</button></div></div></article>`).join('');
+</script>
+</body>
+</html>
